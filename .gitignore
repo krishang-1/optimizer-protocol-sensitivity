@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+.ipynb_checkpoints/
+
+# run outputs, checkpoints and data never go in git
+*.ckpt
+*.npz
+corpus*/
+results/
+results_*/
+merged/
+partial/
+runs/
+bench/
+upload_kit/
+optstudy_work/
+*.zip
+heartbeat.json
+!design_sim/results/
+design_sim/results/*.npz

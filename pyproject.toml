@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optstudy"
+version = "0.2.0"
+description = "Protocol-aware optimizer comparison harness (AdamW, Muon, SOAP, Schedule-Free) for small LMs"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = ["torch", "numpy", "scipy", "matplotlib", "pyyaml"]
+
+[project.optional-dependencies]
+data = ["datasets"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["optstudy*"]

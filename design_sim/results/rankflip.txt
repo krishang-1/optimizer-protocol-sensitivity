@@ -1,0 +1,29 @@
+null-only flip rate (sigma only): 0.5 (theory 0.5)
+
+Mean flip rate [sd across replications]  tau=protocol interaction sd, sigma=0.005, S seeds, C cells=12
+gaps_0.01 {'tau0.0': [np.float64(0.074), np.float64(0.006), np.float64(0.001)], 'tau0.005': [np.float64(0.15), np.float64(0.103), np.float64(0.091)], 'tau0.01': [np.float64(0.264), np.float64(0.248), np.float64(0.242)], 'tau0.02': [np.float64(0.4), np.float64(0.395), np.float64(0.391)]}
+gaps_0.005 {'tau0.0': [np.float64(0.238), np.float64(0.104), np.float64(0.054)], 'tau0.005': [np.float64(0.326), np.float64(0.271), np.float64(0.259)], 'tau0.01': [np.float64(0.41), np.float64(0.4), np.float64(0.395)], 'tau0.02': [np.float64(0.472), np.float64(0.468), np.float64(0.471)]}
+gaps_0.02 {'tau0.0': [np.float64(0.002), np.float64(0.0), np.float64(0.0)], 'tau0.005': [np.float64(0.022), np.float64(0.008), np.float64(0.005)], 'tau0.01': [np.float64(0.098), np.float64(0.082), np.float64(0.078)], 'tau0.02': [np.float64(0.245), np.float64(0.24), np.float64(0.238)]}
+null_equal {'tau0.0': [np.float64(0.5), np.float64(0.501), np.float64(0.5)], 'tau0.005': [np.float64(0.5), np.float64(0.499), np.float64(0.501)], 'tau0.01': [np.float64(0.5), np.float64(0.502), np.float64(0.501)], 'tau0.02': [np.float64(0.501), np.float64(0.5), np.float64(0.499)]}
+
+SD of flip estimate (gaps_0.01, tau=0.01, sigma=0.005) vs cells C and seeds S; half-width=1.96*sd
+C= 4  halfwidth(S=1,3,5) = [np.float64(0.224), np.float64(0.214), np.float64(0.212)]
+C= 6  halfwidth(S=1,3,5) = [np.float64(0.168), np.float64(0.173), np.float64(0.16)]
+C= 8  halfwidth(S=1,3,5) = [np.float64(0.149), np.float64(0.141), np.float64(0.142)]
+C=12  halfwidth(S=1,3,5) = [np.float64(0.122), np.float64(0.117), np.float64(0.113)]
+C=16  halfwidth(S=1,3,5) = [np.float64(0.099), np.float64(0.099), np.float64(0.094)]
+C=24  halfwidth(S=1,3,5) = [np.float64(0.081), np.float64(0.079), np.float64(0.078)]
+C=32  halfwidth(S=1,3,5) = [np.float64(0.07), np.float64(0.066), np.float64(0.065)]
+
+Cells needed for halfwidth<=0.05 under several (gap, tau):
+gaps_0.005 0.005 None
+gaps_0.005 0.01 None
+gaps_0.005 0.02 32
+gaps_0.01 0.005 32
+gaps_0.01 0.01 None
+gaps_0.01 0.02 64
+gaps_0.02 0.005 4
+gaps_0.02 0.01 32
+gaps_0.02 0.02 64
+
+Noise-only null flip, K=4 equal quality: {1: np.float64(0.499), 5: np.float64(0.499)}

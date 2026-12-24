@@ -1,0 +1,10 @@
+shift=0.0 basin-widths B=16 {'sobol': 0.064, 'sh3': 0.029, 'hyperband': 0.05, 'refine': 0.064}
+shift=0.0 basin-widths B=32 {'sobol': 0.039, 'sh3': 0.016, 'hyperband': 0.023, 'refine': 0.019}
+shift=0.5 basin-widths B=16 {'sobol': 0.067, 'sh3': 0.031, 'hyperband': 0.045, 'refine': 0.062}
+shift=0.5 basin-widths B=32 {'sobol': 0.041, 'sh3': 0.015, 'hyperband': 0.025, 'refine': 0.02}
+shift=1.0 basin-widths B=16 {'sobol': 0.069, 'sh3': 0.03, 'hyperband': 0.049, 'refine': 0.064}
+shift=1.0 basin-widths B=32 {'sobol': 0.041, 'sh3': 0.015, 'hyperband': 0.027, 'refine': 0.019}
+shift=1.7 basin-widths B=16 {'sobol': 0.069, 'sh3': 0.038, 'hyperband': 0.055, 'refine': 0.058}
+shift=1.7 basin-widths B=32 {'sobol': 0.039, 'sh3': 0.017, 'hyperband': 0.029, 'refine': 0.02}
+shift=2.7 basin-widths B=16 {'sobol': 0.072, 'sh3': 0.115, 'hyperband': 0.093, 'refine': 0.06}
+shift=2.7 basin-widths B=32 {'sobol': 0.039, 'sh3': 0.074, 'hyperband': 0.051, 'refine': 0.02}

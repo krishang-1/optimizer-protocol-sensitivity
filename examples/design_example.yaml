@@ -1,0 +1,39 @@
+# Example design.  EVERY optimizer gets the SAME tuning dimensions and the SAME number of candidates (audit B2):
+#   lr (5 values) x aux_lr (3 values) x wd (2 values) = 30 candidates each.
+#   aux_lr is the lr of the embedding / head / norm-gain group (for AdamW this is the routing of embeddings/head that
+#   Muon, SOAP and Schedule-Free also use), so it is tuned for ALL optimizers, not only for Muon.
+# The grids are centred on each optimizer's plausible optimum but must be WIDE enough that the selected value is not on
+# an edge: make_manifest/analysis warn when it is, and then the grid has to be extended and the stage rerun.
+# Build the manifest with a corpus snapshot (tools/build_corpus.py) so the data fingerprint is part of every run id:
+#   python tools/make_manifest.py examples/design_example.yaml --corpus corpus.npz --out manifest.jsonl
+# The budget check wants token_budget <= epochs_allowed (1.0) x train tokens: 2e7 tokens needs a >= 20 MB train split.
+name: optstudy-demo
+shuffle_seed: 0
+base:
+  model: {preset: small}      # keys of optstudy.model: preset | d_model n_layers n_heads seq_len vocab_size ...
+  batch_size: 32
+  eval_every: 50
+  eval_seqs: 512              # >= 512 evaluation windows
+  warmup_frac: 0.02
+  final_lr_frac: 0.1
+  schedule: cosine
+  betas: [0.9, 0.95]
+  epochs_allowed: 1.0
+stages:
+  tune:
+    optimizers:
+      adamw:
+        grid: {lr: [0.0003, 0.001, 0.003, 0.01, 0.03], aux_lr: [0.0003, 0.003, 0.03], wd: [0.0, 0.1]}
+      muon:
+        grid: {lr: [0.003, 0.01, 0.03, 0.1, 0.3], aux_lr: [0.0003, 0.003, 0.03], wd: [0.0, 0.1]}
+      soap:
+        grid: {lr: [0.0003, 0.001, 0.003, 0.01, 0.03], aux_lr: [0.0003, 0.003, 0.03], wd: [0.0, 0.1]}
+      sf_adamw:
+        grid: {lr: [0.001, 0.003, 0.01, 0.03, 0.1], aux_lr: [0.0003, 0.003, 0.03], wd: [0.0, 0.1]}
+    factors: {schedule: [cosine]}
+    budgets: [2.0e7]
+    seeds: [0, 1]             # tuning seeds
+  final:
+    from_stage: tune
+    select: {metric: final_val_loss, mode: min, group_by: [optimizer], at_budget: max}
+    seeds: [10, 11, 12, 13, 14]   # fresh report seeds, disjoint from the tuning seeds (>= 5)

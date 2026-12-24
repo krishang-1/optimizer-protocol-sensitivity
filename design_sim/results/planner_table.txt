@@ -1,0 +1,32 @@
+
+== default_overheads {'adamw': 1.0, 'schedulefree': 1.05, 'soap': 1.35, 'muon': 1.25} ==  (30M tok/s assumed = 10M tok/s / 3)
+tps10M  design   tuning  final  cells  TOTAL_T4h  fits<=100/200/400
+ 20000  minimal    25.8   38.8   25.8     104.0  n/Y/Y
+ 20000  full      775.0 3229.2  775.0    5974.0  n/n/n
+ 50000  minimal    10.3   15.5   10.3      41.6  Y/Y/Y
+ 50000  full      310.0 1291.7  310.0    2389.6  n/n/n
+100000  minimal     5.2    7.8    5.2      20.8  Y/Y/Y
+100000  full      155.0  645.8  155.0    1194.8  n/n/n
+  menu:
+   A_min_10M_1x           20k:  104.0  50k:   41.6  100k:   20.8
+   B_10M_1x+4x            20k:  356.5  50k:  142.6  100k:   71.3
+   C_10M+30M_1x           20k: 1705.0  50k:  682.0  100k:  341.0
+   D_10M+30M_1x_5seed     20k: 2744.8  50k: 1097.9  100k:  549.0
+   E_10M_1x+4x_5seed      20k:  597.4  50k:  239.0  100k:  119.5
+   F_full                 20k: 5974.0  50k: 2389.6  100k: 1194.8
+
+== refimpl_overheads {'adamw': 1.0, 'schedulefree': 1.05, 'soap': 1.6, 'muon': 2.5} ==  (30M tok/s assumed = 10M tok/s / 3)
+tps10M  design   tuning  final  cells  TOTAL_T4h  fits<=100/200/400
+ 20000  minimal    34.2   51.2   34.2     137.5  n/Y/Y
+ 20000  full     1025.0 4270.8 1025.0    7901.0  n/n/n
+ 50000  minimal    13.7   20.5   13.7      55.0  Y/Y/Y
+ 50000  full      410.0 1708.3  410.0    3160.4  n/n/n
+100000  minimal     6.8   10.2    6.8      27.5  Y/Y/Y
+100000  full      205.0  854.2  205.0    1580.2  n/n/n
+  menu:
+   A_min_10M_1x           20k:  137.5  50k:   55.0  100k:   27.5
+   B_10M_1x+4x            20k:  471.5  50k:  188.6  100k:   94.3
+   C_10M+30M_1x           20k: 2255.0  50k:  902.0  100k:  451.0
+   D_10M+30M_1x_5seed     20k: 3630.2  50k: 1452.1  100k:  726.0
+   E_10M_1x+4x_5seed      20k:  790.1  50k:  316.0  100k:  158.0
+   F_full                 20k: 7901.0  50k: 3160.4  100k: 1580.2
